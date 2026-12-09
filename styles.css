@@ -1,0 +1,116 @@
+:root { --ink:#3b0a2e; --rasp:#e8175d; --rose:#ff4d8d; --gold:#ffc233; --blush:#ffe3ec; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--ink); background: #fff4f7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.app { min-height: 100vh; position: relative; isolation: isolate; }
+
+/* nền cực quang + sao lấp lánh */
+.app::before { content: ""; position: fixed; inset: -25%; z-index: 0; pointer-events: none; filter: blur(30px);
+  background: radial-gradient(40% 35% at 20% 25%, #ffc2d6, transparent 70%), radial-gradient(35% 35% at 80% 20%, #d9c7ff, transparent 70%),
+    radial-gradient(45% 40% at 70% 80%, #ffe2b8, transparent 70%), radial-gradient(35% 35% at 15% 85%, #ffb3cc, transparent 70%);
+  animation: drift 22s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(4%, 3%) rotate(8deg) scale(1.08); } }
+.app::after { content: ""; position: fixed; left: 0; top: 0; width: 3px; height: 3px; border-radius: 50%; z-index: 1; pointer-events: none; background: var(--gold);
+  box-shadow: 12vw 20vh #ffc233, 30vw 8vh #e8175d, 55vw 15vh #ffc233, 80vw 28vh #e8175d, 92vw 10vh #ffc233, 8vw 60vh #e8175d, 40vw 75vh #ffc233, 70vw 62vh #e8175d, 90vw 85vh #ffc233, 20vw 92vh #e8175d;
+  animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .15; } }
+.fall { position: fixed; top: -40px; z-index: 1; pointer-events: none; opacity: .55; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+
+.burst { position: fixed; z-index: 60; pointer-events: none; animation: pop 2.2s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes pop {
+  0% { transform: translate(0,0) scale(.2); opacity: 1; }
+  35% { transform: translate(calc(var(--dx)*.7), var(--dy)) scale(1) rotate(calc(var(--rot)*.4)); }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 640px)) scale(.8) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ===== phong thư: sân khấu tối để phong thư hồng nổi bật ===== */
+.intro { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 34px; padding: 24px;
+  background: radial-gradient(circle at 50% 45%, #6b1556 0, #3b0a2e 55%, #1d0317 100%); transition: opacity .9s, visibility .9s, transform .9s; }
+.intro.gone { opacity: 0; visibility: hidden; transform: scale(1.08); }
+.intro::before { content: ""; position: absolute; inset: 0; pointer-events: none; animation: twinkle 3s ease-in-out infinite;
+  background: radial-gradient(2px 2px at 10% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 15%, #ffd36b, transparent), radial-gradient(2px 2px at 25% 75%, #ffd36b, transparent),
+    radial-gradient(1.5px 1.5px at 70% 80%, #fff, transparent), radial-gradient(2px 2px at 50% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 92% 55%, #fff, transparent), radial-gradient(2px 2px at 6% 52%, #ffd36b, transparent); }
+.intro-hint { font-family: "Dancing Script", cursive; font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.3rem); text-align: center; text-wrap: balance;
+  color: #ffe3a3; text-shadow: 0 0 26px rgba(255,194,51,.6); }
+.intro-tap { color: #ffd9e4; font-size: .95rem; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+.envelope { position: relative; width: min(82vw, 340px); aspect-ratio: 3/2; border: 0; background: none; cursor: pointer; margin-top: 56px; animation: float 3.2s ease-in-out infinite; }
+.envelope.open { animation: none; }
+@keyframes float { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+.envelope::before { content: ""; position: absolute; inset: -45%; z-index: 0; pointer-events: none; background: radial-gradient(circle, rgba(255,194,51,.4), transparent 60%); animation: glow 2.6s ease-in-out infinite; }
+.envelope.open::before { animation: none; opacity: 1; transform: scale(1.4); transition: transform 1s; }
+.envelope::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -38px; height: 22px; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); filter: blur(4px); }
+@keyframes glow { 50% { opacity: .45; } }
+.envelope > span { position: absolute; display: block; }
+.env-back { inset: 0; z-index: 1; border-radius: 12px; background: linear-gradient(160deg, #ff7aa2, #c70f50); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+.letter { inset: 9% 8%; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--rasp); border-radius: 8px;
+  background: linear-gradient(#fffdf8, #ffefe0); outline: 1px dashed rgba(184,134,11,.55); outline-offset: -7px; transition: transform 1s .55s; }
+.letter i { font-family: "Dancing Script", cursive; font-weight: 700; font-size: 1.9rem; }
+.open .letter { transform: translateY(-78%); }
+.pocket { inset: 0; z-index: 3; border-radius: 12px; background: linear-gradient(165deg, #ff8fb1, #e8175d 70%); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.flap { inset: 0; z-index: 4; border-radius: 12px 12px 0 0; background: linear-gradient(180deg, #c70f50, #ff5d8f); clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top; transition: transform .6s, z-index 0s .3s; }
+.open .flap { transform: rotateX(180deg); z-index: 1; }
+.seal { left: 50%; top: 50%; z-index: 5; width: 50px; height: 50px; margin: -25px; border-radius: 50%; display: grid; place-items: center; color: var(--rasp);
+  background: radial-gradient(circle at 35% 30%, #fff1b8, #f0b000 55%, #a87400); box-shadow: 0 4px 10px rgba(0,0,0,.4), inset 0 0 0 4px rgba(255,255,255,.28); transition: transform .4s, opacity .4s; }
+.open .seal { transform: scale(0) rotate(180deg); opacity: 0; }
+
+/* ===== thiệp ===== */
+.card { position: relative; z-index: 2; max-width: 580px; margin: 0 auto; padding: 56px 18px 80px; display: grid; gap: 30px; text-align: center; }
+.rise { opacity: 0; animation: rise .9s calc(var(--i) * .22s) cubic-bezier(.2,.9,.3,1.3) forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(50px) scale(.88); } to { opacity: 1; transform: none; } }
+.lead { font-family: "Dancing Script", cursive; font-weight: 700; font-size: clamp(2rem, 8vw, 2.6rem); color: var(--rasp); margin-top: 4px; }
+.date { font-size: .95rem; font-style: italic; letter-spacing: .04em; opacity: .8; }
+.names { position: relative; font-family: "Dancing Script", cursive; font-weight: 700; font-size: clamp(3.4rem, 17vw, 6rem); line-height: 1.02; text-wrap: balance;
+  background: linear-gradient(100deg, #e8175d 0%, #ff6f91 25%, #ffc233 50%, #ff6f91 75%, #e8175d 100%); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 14px rgba(232,23,93,.28));
+  animation: rise .9s .22s forwards, shine 6s linear infinite; }
+@keyframes shine { to { background-position: 300% 0; } }
+.amp { display: block; margin: 2px 0; }
+.beat { animation: beat 1.2s infinite; }
+@keyframes beat { 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
+.wiggle { animation: wig 1.6s ease-in-out infinite; }
+@keyframes wig { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.rings { display: flex; justify-content: center; filter: drop-shadow(0 6px 8px rgba(232,23,93,.3)); }
+.ring { animation: sway 2.4s ease-in-out infinite; }
+.ring.b { margin-left: -14px; animation-delay: -1.2s; }
+@keyframes sway { 50% { transform: translateY(-12px) rotate(20deg); } }
+
+/* thẻ nội dung kiểu giấy kính có viền chỉ vàng */
+.glass { position: relative; display: grid; gap: 16px; justify-items: center; padding: 30px 22px; border-radius: 32px; backdrop-filter: blur(14px);
+  background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(255,255,255,.58)); border: 1px solid #fff;
+  box-shadow: inset 0 1px 0 #fff, 0 22px 50px -14px rgba(232,23,93,.32), 0 0 0 1px rgba(255,194,51,.4); }
+.glass::before { content: ""; position: absolute; inset: 8px; border-radius: 25px; border: 1px dashed rgba(232,23,93,.22); pointer-events: none; }
+.meta { display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; font-weight: 700; font-size: 1.05rem; text-wrap: balance; }
+.meta::before, .meta::after { content: ""; flex: 0 1 36px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.meta::after { transform: scaleX(-1); }
+.msg { max-width: 40ch; line-height: 1.85; text-align: left; }
+.msg::first-letter { font-family: "Dancing Script", cursive; font-weight: 700; font-size: 3.4rem; line-height: .8; float: left; padding: 6px 8px 0 0; color: var(--rasp); }
+.signature { font-family: "Dancing Script", cursive; font-weight: 700; font-size: 1.9rem; color: var(--rasp); }
+.addr { font-size: .95rem; line-height: 1.6; }
+
+.gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+.gift { border: 0; cursor: pointer; font: inherit; color: var(--ink); border-radius: 22px; min-height: 118px; padding: 14px 6px; display: grid; gap: 8px; justify-items: center; align-content: center;
+  background: linear-gradient(90deg, transparent 43%, rgba(255,194,51,.8) 43% 57%, transparent 57%), linear-gradient(#ffe9f0, #ffc4d6);
+  box-shadow: 0 6px 14px -4px rgba(232,23,93,.38); animation: shake 2.6s infinite; transition: background .3s, box-shadow .3s, transform .2s; }
+.gift b { font-size: .9rem; }
+.gift.on { background: linear-gradient(#fff, #fff0f5); box-shadow: 0 10px 26px -6px rgba(232,23,93,.45), 0 0 0 2px rgba(255,194,51,.75); animation: none; }
+.gift.on:hover { transform: translateY(-3px); }
+@keyframes shake { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-8deg); } 85% { transform: rotate(8deg); } 95% { transform: rotate(-4deg); } }
+.gift-text { width: 100%; padding: 16px 18px; line-height: 1.7; border-radius: 18px; background: linear-gradient(135deg, #ffe3ec, #fff1cf); animation: rise .5s both; }
+
+.btn { position: relative; overflow: hidden; display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 0; cursor: pointer; text-decoration: none;
+  color: #fff; font: 700 1.05rem "Be Vietnam Pro", system-ui, sans-serif; padding: 14px 30px; border-radius: 999px; background: linear-gradient(180deg, #ff4d8d, #e8175d);
+  box-shadow: 0 6px 0 #a50f43, 0 14px 26px rgba(232,23,93,.38); transition: transform .15s, box-shadow .15s; }
+.btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); transition: left .6s; }
+.btn:hover::after { left: 130%; }
+.btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #a50f43, 0 6px 12px rgba(232,23,93,.3); }
+.btn:focus-visible, .gift:focus-visible, .envelope:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.foot { font-size: .9rem; opacity: .75; }
+
+@media (max-width: 380px) { .glass { padding: 26px 14px; } .gift b { font-size: .82rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .fall { display: none; }
+}
