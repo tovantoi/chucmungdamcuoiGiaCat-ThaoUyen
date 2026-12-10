@@ -159,7 +159,7 @@ body {
   }
 }
 
-/* ===== phong thư: hỗ trợ 100dvh & tai thỏ iOS ===== */
+/* ===== phong thư ===== */
 .intro {
   position: fixed;
   inset: 0;
@@ -558,6 +558,235 @@ body {
   font-weight: 600;
 }
 
+/* ===== Album ảnh cưới Polaroid ===== */
+.polaroid-gallery {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.polaroid {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  padding: 12px 12px 18px;
+  border-radius: 8px;
+  cursor: zoom-in;
+  box-shadow:
+    0 16px 34px -10px rgba(59, 10, 46, 0.24),
+    0 0 0 1px rgba(232, 23, 93, 0.14);
+  transform: rotate(-1deg);
+  transition: transform 0.25s ease;
+}
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.015);
+}
+.polaroid {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  padding: 12px 12px 18px;
+  border-radius: 8px;
+  cursor: zoom-in;
+  box-shadow:
+    0 16px 34px -10px rgba(59, 10, 46, 0.24),
+    0 0 0 1px rgba(232, 23, 93, 0.14);
+  transform: rotate(-1deg);
+  transition: transform 0.25s ease;
+}
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.015);
+}
+.polaroid-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff0f5;
+}
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  animation: fadeLine 0.45s ease;
+}
+.polaroid-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  justify-items: center;
+  border: 1px dashed rgba(232, 23, 93, 0.35);
+  border-radius: 6px;
+}
+.vip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffe3ec;
+  color: var(--rasp);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.vip-sub {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.polaroid-caption {
+  margin-top: 12px;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.25rem, 5vw, 1.45rem);
+  font-weight: 700;
+  color: var(--rasp);
+  line-height: 1.3;
+}
+
+/* Nút điều hướng trái/phải trên khung ảnh */
+.gal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--rasp);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.gal-nav:active {
+  transform: translateY(-50%) scale(0.9);
+}
+.gal-nav.prev {
+  left: 8px;
+}
+.gal-nav.next {
+  right: 8px;
+}
+
+/* Dãy ảnh thu nhỏ bên dưới */
+.gal-thumbs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.gal-thumb-btn {
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: all 0.2s;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--rasp);
+}
+.gal-thumb-btn.active {
+  border-color: var(--rasp);
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(232, 23, 93, 0.28);
+}
+.gal-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.gal-hint {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Lightbox xem ảnh phóng to toàn màn hình */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(22, 4, 17, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fadeLine 0.25s ease;
+}
+.lb-close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.lb-content {
+  max-width: min(92vw, 720px);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+.lb-content img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  object-fit: contain;
+}
+.lb-content p {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.5rem;
+  color: #ffe3a3;
+}
+.lb-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+  font-size: 0.9rem;
+}
+.lb-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font:
+    600 0.85rem "Be Vietnam Pro",
+    sans-serif;
+  cursor: pointer;
+}
+
 /* Lời chúc hiện từng đoạn mượt mà */
 .msg {
   width: 100%;
@@ -616,75 +845,6 @@ body {
 .addr {
   font-size: 0.92rem;
   line-height: 1.6;
-}
-
-/* Khung Polaroid kỷ niệm */
-.polaroid-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 4px 0;
-}
-.polaroid {
-  width: 100%;
-  max-width: 340px;
-  background: #fff;
-  padding: 14px 14px 20px;
-  border-radius: 6px;
-  box-shadow:
-    0 18px 36px -10px rgba(59, 10, 46, 0.25),
-    0 0 0 1px rgba(232, 23, 93, 0.12);
-  transform: rotate(-1.8deg);
-  transition: transform 0.3s ease;
-}
-.polaroid:hover {
-  transform: rotate(0deg) scale(1.02);
-}
-.polaroid-img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  border-radius: 4px;
-  display: block;
-}
-.polaroid-placeholder {
-  width: 100%;
-  padding: 24px 16px;
-  border-radius: 4px;
-  background: linear-gradient(135deg, #fff0f5, #fff8e6);
-  border: 1px dashed rgba(232, 23, 93, 0.3);
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-}
-.vip-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #ffe3ec;
-  color: var(--rasp);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-}
-.vip-names {
-  font-family: "Dancing Script", cursive;
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-.vip-sub {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  opacity: 0.85;
-}
-.polaroid-caption {
-  margin-top: 14px;
-  font-family: "Dancing Script", cursive;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--rasp);
 }
 
 /* 3 Hộp quà */
@@ -1000,7 +1160,6 @@ body {
   opacity: 0.75;
 }
 
-/* Màn hình nhỏ dưới 360px (iPhone SE, Galaxy dòng nhỏ) */
 @media (max-width: 360px) {
   .card {
     padding-left: 12px;

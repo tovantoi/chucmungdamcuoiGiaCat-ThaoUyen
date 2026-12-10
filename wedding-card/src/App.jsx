@@ -19,21 +19,52 @@ import {
   Download,
   Check,
   Copy,
+  ChevronLeft,
+  ChevronRight,
+  X,
 } from "lucide-react";
 
 /* ====== SỬA THÔNG TIN THIỆP CỦA BẠN Ở ĐÂY ====== */
 const INFO = {
   groom: "Gia Cát",
-  bride: "Thảo Uyên",
+  bride: "Thảo Quyên",
   from: "Văn Tới",
-  weddingDate: "2026-12-20T11:00:00+07:00", // Ngày giờ tổ chức
-  dateText: "✨ Chúc mừng ngày trọng đại 20/12/2026 ✨",
-  // Nếu bạn có file nhạc mp3 trong thư mục public (vd: "/wedding.mp3"), hãy điền vào đây.
-  // Nếu để trống "", web sẽ tự động chơi giai điệu hộp nhạc Canon in D cực mượt!
+  weddingDate: "2026-12-27T11:00:00+07:00",
+  dateText: "✨ Chúc mừng ngày trọng đại 27/12/2026 ✨",
   musicUrl: "/mot-doi.mp3",
-  // Nếu có ảnh chụp chung của hai thằng bạn (vd: "/ban-than.jpg"), điền vào đây; nếu để trống sẽ hiện thẻ Ghế VIP từ xa
-  photoUrl: "",
-  photoCaption: "Ghế VIP dành riêng cho Văn Tới • Chung vui từ xa 🥂",
+
+  // THÊM DANH SÁCH ẢNH CƯỚI VÀO ĐÂY (bỏ file ảnh vào thư mục wedding-card/public/)
+  photos: [
+    {
+      url: "/c1.jpg",
+      caption: "Chính thức về chung một nhà 💍💖",
+    },
+    {
+      url: "/c2.jpg",
+      caption: "Nụ cười hạnh phúc nhất ngày trọng đại ✨",
+    },
+    {
+      url: "/c3.jpg",
+      caption: "Trăm năm tình viên mãn, bạc đầu nghĩa phu thê 🌸",
+    },
+    {
+      url: "/c4.jpg",
+      caption: "Từ nay mọi chặng đường đều có đôi có cặp 💑🥂",
+    },
+    {
+      url: "/c5.jpg",
+      caption: "Một ánh mắt trao nhau, một đời cùng nắm tay 💕",
+    },
+    {
+      url: "/c6.jpg",
+      caption: "Chúc hành trình hôn nhân luôn rực rỡ như hôm nay 🎉❤️",
+    },
+    {
+      url: "/c7.jpg",
+      caption: "Lưu giữ thanh xuân rực rỡ nhất bên người thương 📸✨",
+    },
+  ],
+
   message: [
     "Nhìn thằng bạn thân của mình chính thức bước vào một chặng đường mới, vừa mừng vừa xúc động thật sự 🥹💖.",
     "Tiếc là hôm nay tao không thể có mặt để trực tiếp chung vui, nâng ly chúc mừng và chứng kiến khoảnh khắc đặc biệt này cùng mày 🥂. Cho tao gửi lời xin lỗi chân thành nhé 🙏!",
@@ -80,7 +111,6 @@ const COLORS = [
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 
-/* Bộ phát nhạc hộp nhạc Canon in D bằng Web Audio (chạy mượt trên cả iOS & Android không cần file ngoài) */
 function useWeddingMusic(customUrl) {
   const [playing, setPlaying] = useState(false);
   const ctxRef = useRef(null);
@@ -124,7 +154,6 @@ function useWeddingMusic(customUrl) {
 
     if (timerRef.current) return;
 
-    // Giai điệu Canon in D (tần số Hz)
     const notes = [
       659.25, 587.33, 523.25, 493.88, 440.0, 392.0, 440.0, 493.88, 523.25,
       493.88, 440.0, 392.0, 349.23, 329.63, 349.23, 392.0,
@@ -164,7 +193,6 @@ function useWeddingMusic(customUrl) {
   return { playing, start, toggle };
 }
 
-/* Hook tính đếm ngược / đếm ngày cưới */
 function useWeddingCountdown(targetIso) {
   const calc = useCallback(() => {
     const target = new Date(targetIso).getTime();
@@ -222,14 +250,12 @@ const center = (el) => {
   return [r.left + r.width / 2, r.top + r.height / 2];
 };
 
-/* Tạo ảnh PNG cho Voucher để lưu trực tiếp về điện thoại */
 function downloadVoucherPng() {
   const canvas = document.createElement("canvas");
   canvas.width = 900;
   canvas.height = 520;
   const ctx = canvas.getContext("2d");
 
-  // Nền gradient hồng vàng sang trọng
   const grad = ctx.createLinearGradient(0, 0, 900, 520);
   grad.addColorStop(0, "#4a0e3a");
   grad.addColorStop(0.5, "#8a1655");
@@ -237,7 +263,6 @@ function downloadVoucherPng() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 900, 520);
 
-  // Khung viền vàng
   ctx.strokeStyle = "#ffc233";
   ctx.lineWidth = 4;
   ctx.strokeRect(26, 26, 848, 468);
@@ -248,7 +273,6 @@ function downloadVoucherPng() {
   ctx.strokeRect(40, 40, 820, 440);
   ctx.setLineDash([]);
 
-  // Nội dung chữ
   ctx.fillStyle = "#ffc233";
   ctx.font = "bold 24px sans-serif";
   ctx.textAlign = "center";
@@ -264,7 +288,6 @@ function downloadVoucherPng() {
   ctx.fillText(`Đơn vị tài trợ: ${INFO.voucher.sponsor}`, 450, 275);
   ctx.fillText(`Hạn sử dụng: ${INFO.voucher.expiry}`, 450, 320);
 
-  // Hộp mã vé
   ctx.fillStyle = "rgba(255, 194, 51, 0.18)";
   ctx.fillRect(260, 360, 380, 64);
   ctx.strokeStyle = "#ffc233";
@@ -290,7 +313,7 @@ function downloadVoucherPng() {
 }
 
 export default function App() {
-  const [stage, setStage] = useState("closed"); // closed -> opening -> open
+  const [stage, setStage] = useState("closed");
   const [bursts, burst] = useBursts();
   const [opened, setOpened] = useState([]);
   const [active, setActive] = useState(null);
@@ -298,6 +321,11 @@ export default function App() {
   const [clinkingAnim, setClinkingAnim] = useState(false);
   const [visibleLines, setVisibleLines] = useState(1);
   const [copied, setCopied] = useState(false);
+
+  // State cho Album ảnh cưới
+  const [photoIdx, setPhotoIdx] = useState(0);
+  const [brokenPhotos, setBrokenPhotos] = useState({});
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const music = useWeddingMusic(INFO.musicUrl);
   const countdown = useWeddingCountdown(INFO.weddingDate);
@@ -315,7 +343,6 @@ export default function App() {
     [],
   );
 
-  // Hiệu ứng hiện dần từng đoạn lời chúc khi thiệp đã mở
   useEffect(() => {
     if (stage !== "open") return;
     if (visibleLines >= INFO.message.length) return;
@@ -327,7 +354,7 @@ export default function App() {
 
   const openLetter = (e) => {
     if (stage !== "closed") return;
-    music.start(); // Kích hoạt nhạc nền ngay khi chạm mở phong thư
+    music.start();
     setStage("opening");
     burst(...center(e.currentTarget), 24);
     setTimeout(() => {
@@ -363,7 +390,16 @@ export default function App() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Lời thoại tăng dần độ "say" theo số lần bấm Cạn ly
+  const nextPhoto = (e) => {
+    e?.stopPropagation();
+    setPhotoIdx((i) => (i + 1) % INFO.photos.length);
+  };
+
+  const prevPhoto = (e) => {
+    e?.stopPropagation();
+    setPhotoIdx((i) => (i - 1 + INFO.photos.length) % INFO.photos.length);
+  };
+
   const getCheersMessage = (count) => {
     if (count === 0) return "Bấm để cụng ly online với mình nhé! 🍷";
     if (count === 1)
@@ -376,13 +412,15 @@ export default function App() {
   };
 
   const isOpen = stage === "open";
+  const currentPhoto = INFO.photos[photoIdx];
+  const isCurrentBroken = brokenPhotos[photoIdx];
 
   return (
     <div
       className="app"
       onPointerDown={(e) => isOpen && burst(e.clientX, e.clientY, 8)}
     >
-      {/* Nút điều khiển nhạc nền ở góc trên phải */}
+      {/* Nút điều khiển nhạc nền */}
       {isOpen && (
         <button
           className={`music-fab ${music.playing ? "spin" : ""}`}
@@ -391,7 +429,6 @@ export default function App() {
             music.toggle();
           }}
           aria-label={music.playing ? "Tắt nhạc nền" : "Bật nhạc nền"}
-          title={music.playing ? "Đang phát nhạc" : "Bật nhạc"}
         >
           {music.playing ? <Volume2 size={20} /> : <VolumeX size={20} />}
           <span className="music-label">
@@ -516,7 +553,98 @@ export default function App() {
             )}
           </section>
 
-          {/* 5. Lời chúc hiện dần từng đoạn */}
+          {/* 5. Album ảnh cưới Polaroid */}
+          {INFO.photos.length > 0 && (
+            <section className="glass rise" style={{ "--i": 2.8 }}>
+              <p className="meta">
+                <Camera size={18} /> Khoảnh khắc ngọt ngào 📸
+              </p>
+
+              <div className="polaroid-gallery">
+                <div
+                  className="polaroid"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (!isCurrentBroken) setLightboxOpen(true);
+                  }}
+                >
+                  <div className="polaroid-frame">
+                    {!isCurrentBroken ? (
+                      <img
+                        src={currentPhoto.url}
+                        alt={currentPhoto.caption}
+                        className="polaroid-img"
+                        onError={() =>
+                          setBrokenPhotos((p) => ({ ...p, [photoIdx]: true }))
+                        }
+                      />
+                    ) : (
+                      <div className="polaroid-placeholder">
+                        <div className="vip-badge">
+                          <Camera size={24} color="#e8175d" />
+                          <span>CHƯA CÓ FILE {currentPhoto.url}</span>
+                        </div>
+                        <p className="vip-sub">
+                          Hãy bỏ ảnh vào thư mục <b>public{currentPhoto.url}</b>{" "}
+                          để hiển thị nhé!
+                        </p>
+                      </div>
+                    )}
+
+                    {INFO.photos.length > 1 && (
+                      <>
+                        <button
+                          className="gal-nav prev"
+                          onClick={prevPhoto}
+                          aria-label="Ảnh trước"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          className="gal-nav next"
+                          onClick={nextPhoto}
+                          aria-label="Ảnh tiếp theo"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <p className="polaroid-caption">{currentPhoto.caption}</p>
+                </div>
+
+                {/* Thanh chấm chuyển ảnh & ảnh thu nhỏ */}
+                {INFO.photos.length > 1 && (
+                  <div className="gal-thumbs">
+                    {INFO.photos.map((item, idx) => (
+                      <button
+                        key={idx}
+                        className={`gal-thumb-btn ${idx === photoIdx ? "active" : ""}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setPhotoIdx(idx);
+                        }}
+                        aria-label={`Xem ảnh ${idx + 1}`}
+                      >
+                        {!brokenPhotos[idx] ? (
+                          <img src={item.url} alt="" />
+                        ) : (
+                          <span>{idx + 1}</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {!isCurrentBroken && (
+                  <p className="gal-hint">Chạm vào ảnh để phóng to ✨</p>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* 6. Lời chúc hiện dần từng đoạn */}
           <section className="glass rise" style={{ "--i": 3 }}>
             <div className="msg">
               {INFO.message.slice(0, visibleLines).map((line, idx) => (
@@ -536,34 +664,6 @@ export default function App() {
             )}
 
             <p className="signature">Thương gửi, {INFO.from} ✍️</p>
-          </section>
-
-          {/* 6. Khung ảnh Polaroid kỷ niệm / Ghế VIP từ xa */}
-          <section className="polaroid-wrap rise" style={{ "--i": 3.5 }}>
-            <div className="polaroid">
-              {INFO.photoUrl ? (
-                <img
-                  src={INFO.photoUrl}
-                  alt="Kỷ niệm bạn thân"
-                  className="polaroid-img"
-                />
-              ) : (
-                <div className="polaroid-placeholder">
-                  <div className="vip-badge">
-                    <Camera size={28} color="#e8175d" />
-                    <span>GHẾ VIP TỪ XA</span>
-                  </div>
-                  <p className="vip-names">
-                    {INFO.groom} 🤵‍♂️ &amp; {INFO.bride} 👰‍♀️
-                  </p>
-                  <p className="vip-sub">
-                    Hội bạn thân (vắng mặt có lý do:{" "}
-                    <strong>{INFO.from}</strong>) luôn hướng về lễ đường! ❤️
-                  </p>
-                </div>
-              )}
-              <p className="polaroid-caption">{INFO.photoCaption}</p>
-            </div>
           </section>
 
           {/* 7. Ba hộp quà bất ngờ */}
@@ -648,6 +748,44 @@ export default function App() {
             vào bất kỳ đâu để thả tim ✨💖
           </p>
         </main>
+      )}
+
+      {/* Lightbox phóng to ảnh khi chạm vào */}
+      {lightboxOpen && currentPhoto && (
+        <div
+          className="lightbox"
+          onClick={(e) => {
+            e.stopPropagation();
+            setLightboxOpen(false);
+          }}
+        >
+          <button
+            className="lb-close"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Đóng ảnh phóng to"
+          >
+            <X size={24} />
+          </button>
+
+          <div className="lb-content" onClick={(e) => e.stopPropagation()}>
+            <img src={currentPhoto.url} alt={currentPhoto.caption} />
+            <p>{currentPhoto.caption}</p>
+
+            {INFO.photos.length > 1 && (
+              <div className="lb-controls">
+                <button onClick={prevPhoto} aria-label="Ảnh trước">
+                  <ChevronLeft size={22} /> Trước
+                </button>
+                <span>
+                  {photoIdx + 1} / {INFO.photos.length}
+                </span>
+                <button onClick={nextPhoto} aria-label="Ảnh sau">
+                  Sau <ChevronRight size={22} />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       )}
 
       {bursts.map((b) => (
