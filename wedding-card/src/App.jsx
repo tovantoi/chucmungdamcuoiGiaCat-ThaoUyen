@@ -90,9 +90,9 @@ const INFO = {
     },
   ],
   voucher: {
-    code: "GC-VT-201226",
+    code: "GC-VT-271226",
     title: "VÉ VIP: KÈO NÂNG LY TRẢ NỢ",
-    holder: "Chú rể Gia Cát (kèm Cô dâu Thảo Uyên)",
+    holder: "Chú rể Gia Cát (kèm Cô dâu Thảo Quyên)",
     sponsor: "Văn Tới bao trọn gói 100%",
     expiry: "Vô thời hạn • Có hiệu lực ngay khi gặp mặt",
   },
@@ -401,7 +401,7 @@ export default function App() {
   };
 
   const getCheersMessage = (count) => {
-    if (count === 0) return "Bấm để cụng ly online với mình nhé! 🍷";
+    if (count === 0) return "Bấm để cụng ly online với tao nhé ku! 🍷";
     if (count === 1)
       return "Keng! Ly đầu tiên mừng hạnh phúc hai vợ chồng! 🥂✨";
     if (count <= 3)
@@ -744,8 +744,8 @@ export default function App() {
           </section>
 
           <p className="foot rise" style={{ "--i": 6 }}>
-            <Music size={14} style={{ verticalAlign: "middle" }} /> Mẹo: chạm
-            vào bất kỳ đâu để thả tim ✨💖
+            <Music size={14} style={{ verticalAlign: "middle" }} /> Trăm năm
+            hạnh phúc nha mày✨💖
           </p>
         </main>
       )}
