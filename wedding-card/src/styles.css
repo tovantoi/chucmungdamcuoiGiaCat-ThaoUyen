@@ -679,15 +679,18 @@ body {
 }
 
 /* Dãy ảnh thu nhỏ bên dưới */
+/* Dãy ảnh thu nhỏ bên dưới - Chia đều 5 ảnh x 2 hàng */
 .gal-thumbs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
 }
 .gal-thumb-btn {
-  width: 48px;
-  height: 48px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   padding: 2px;
   border-radius: 10px;
   border: 2px solid transparent;

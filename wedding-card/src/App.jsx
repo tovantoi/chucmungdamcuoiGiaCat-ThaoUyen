@@ -63,6 +63,20 @@ const INFO = {
       url: "/c7.jpg",
       caption: "Lưu giữ thanh xuân rực rỡ nhất bên người thương 📸✨",
     },
+    {
+      url: "/c8.jpg",
+      caption:
+        "Hành trình yêu thương mở sang một trang mới thật ngọt ngào 💌🌷",
+    },
+    {
+      url: "/c9.jpg",
+      caption: "Cùng nhau đi qua mọi bình yên và giông bão của cuộc đời 🏡💞",
+    },
+    {
+      url: "/c10.jpg",
+      caption:
+        "Mãi yêu thương, trân trọng và rạng rỡ bên nhau như phút ban đầu ✨🥂",
+    },
   ],
 
   message: [
